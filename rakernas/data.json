@@ -5,36 +5,38 @@
     "dummyBadgeText": "DATA DUMMY",
     "yearBefore": "2025",
     "yearAfter": "2026*",
-    "footnote": "*Performance YTD Oktober 2026. 2025 = posisi Des 2025.",
+    "footnote": "*Performance YTD {m} 2026. 2025 = posisi Des 2025.",
     "logoText": "BFI",
     "logoNote": "LOGO PLACEHOLDER",
     "logoFile": "assets/logo/bfi-logo.png",
     "tagline": "[ISI TAGLINE RAKERNAS]",
     "taglineIsDummy": true,
-    "ytdMonth": "Oktober",
+    "ytdMonth": "November",
     "dummyScenes": [],
     "source": {
-      "file": "COC 202610R1",
+      "file": "COC 202611",
       "sheet": "BFI_ALL",
+      "cutoff": "Nov-26",
+      "unit": "Rp juta",
       "baseline": "baseline OKR",
-      "catatan": "2025 = posisi Des 2025; 2026* = performa YTD Oktober 2026. Angka rupiah YTD (10 bulan) tidak dibandingkan langsung dengan 2025 (12 bulan): dipakai rasio atau rata-rata per bulan. Satuan M = miliar rupiah. Scene 5: lihat scene5.source. Cek ulang data H-1."
+      "catatan": "Sumber scene 3-4: COC 202611, sheet BFI_ALL, cutoff Nov-26, satuan Rp juta. 2025 = posisi Des 2025; 2026* = performa YTD November 2026. Angka rupiah YTD (11 bulan) tidak dibandingkan langsung dengan 2025 (12 bulan): dipakai rasio atau rata-rata per bulan. Satuan M = miliar rupiah. Scene 5: lihat scene5.source. Cek ulang data H-1."
     }
   },
   "delq30": {
     "label": "Delinquency 30+",
     "before": 3.44,
-    "after": 3.73,
+    "after": 3.67,
     "unit": "%",
-    "budget": 3.68,
+    "budget": 3.75,
     "better": "down",
     "chip": {
-      "mode": "budget"
+      "mode": "vsBudget"
     }
   },
   "delq90": {
     "label": "Delinquency 90+",
     "before": 1.41,
-    "after": 1.32,
+    "after": 1.27,
     "unit": "%",
     "better": "down",
     "chip": {
@@ -44,57 +46,68 @@
   "woIn": {
     "label": "WO In (% ENR, YTD)",
     "before": 3.23,
-    "after": 3.51,
+    "after": 3.49,
     "unit": "%",
-    "budget": 3.71,
+    "budget": 3.68,
     "better": "down",
     "chip": {
       "mode": "vsBudget"
     },
     "sub": {
       "tpl": "Rp{v} M YTD",
-      "value": 780.5
+      "value": 853.7
+    },
+    "raw": {
+      "ytd": 853.656
     }
   },
   "woRecovery": {
     "label": "WO Recovery (rata-rata/bulan)",
     "before": 19.6,
-    "after": 21.3,
+    "after": 21.6,
     "unit": "Rp M",
     "better": "up",
     "chip": {
       "mode": "pct",
-      "value": 8.6
+      "value": 10.5
     },
     "sub": {
       "tpl": "YTD Rp{v} M",
-      "value": 212.5
+      "value": 237.9
+    },
+    "raw": {
+      "beforeSum": 234.845,
+      "beforeMonths": 12,
+      "afterSum": 237.889,
+      "afterMonths": 11,
+      "budgetYtd": 278.6
     }
   },
   "lor": {
     "label": "LOR Selling (YTD)",
     "before": 14.04,
-    "after": 7.44,
+    "after": 7.8,
     "unit": "%",
     "better": "down",
     "chip": {
       "mode": "delta"
-    },
-    "sub": {
-      "tpl": "Loss Rp{v} M YTD",
-      "value": 86.2
     }
   },
   "costVsPlan": {
     "label": "Realisasi Cost vs Plan",
-    "after": 91,
+    "after": 90.68,
     "unit": "%",
     "target": 100,
     "better": "down",
     "sub": {
       "tpl": "COC YTD Rp{v1} M vs budget Rp{v2} M",
-      "v1": 871.5,
-      "v2": 959.3
+      "v1": 960.2,
+      "v2": 1058.8
+    },
+    "decimals": 0,
+    "raw": {
+      "coc": 960.165,
+      "budgetYtd": 1058.807
     }
   },
   "initiatives2027": [
@@ -131,7 +144,7 @@
   ],
   "timing": {
     "_catatan": "Detik pada timeline utama. Ubah juga data-start/data-duration host di index.html jika durasi scene diubah.",
-    "total": 204.04,
+    "total": 206.6,
     "scenes": [
       {
         "id": "s1",
@@ -146,42 +159,42 @@
       {
         "id": "s3",
         "start": 30.78,
-        "end": 87.76
+        "end": 88.73
       },
       {
         "id": "s4",
-        "start": 87.76,
-        "end": 113.66
+        "start": 88.73,
+        "end": 116.22
       },
       {
         "id": "s5",
-        "start": 113.66,
-        "end": 135.43
+        "start": 116.22,
+        "end": 137.99
       },
       {
         "id": "s6",
-        "start": 135.43,
-        "end": 148.74
+        "start": 137.99,
+        "end": 151.3
       },
       {
         "id": "s7",
-        "start": 148.74,
-        "end": 194.62
+        "start": 151.3,
+        "end": 197.18
       },
       {
         "id": "s8",
-        "start": 194.62,
-        "end": 204.04
+        "start": 197.18,
+        "end": 206.6
       }
     ],
     "flashAt": [
       12.69,
       30.78,
-      87.76,
-      113.66,
-      135.43,
-      148.74,
-      194.62
+      88.73,
+      116.22,
+      137.99,
+      151.3,
+      197.18
     ]
   },
   "vo": {
@@ -207,22 +220,22 @@
         "scene": 3,
         "file": "assets/vo/scene3.mp3",
         "start": 31.28,
-        "dur": 56.085,
-        "lufs": -27,
-        "gain": 1.259
+        "dur": 57.051,
+        "lufs": -26.3,
+        "gain": 1.161
       },
       {
         "scene": 4,
         "file": "assets/vo/scene4.mp3",
-        "start": 88.26,
-        "dur": 24.999,
-        "lufs": -25.5,
-        "gain": 1.059
+        "start": 89.23,
+        "dur": 26.593,
+        "lufs": -28.9,
+        "gain": 1.567
       },
       {
         "scene": 5,
         "file": "assets/vo/scene5.mp3",
-        "start": 114.16,
+        "start": 116.72,
         "dur": 20.872,
         "lufs": -24.3,
         "gain": 0.923
@@ -230,7 +243,7 @@
       {
         "scene": 6,
         "file": "assets/vo/scene6.mp3",
-        "start": 135.83,
+        "start": 138.39,
         "dur": 12.513,
         "lufs": -25,
         "gain": 1
@@ -238,7 +251,7 @@
       {
         "scene": 7,
         "file": "assets/vo/scene7.mp3",
-        "start": 149.24,
+        "start": 151.8,
         "dur": 44.983,
         "lufs": -25.7,
         "gain": 1.084
@@ -246,7 +259,7 @@
       {
         "scene": 8,
         "file": "assets/vo/scene8.mp3",
-        "start": 195.62,
+        "start": 198.18,
         "dur": 8.02,
         "lufs": -23.2,
         "gain": 0.813
@@ -880,8 +893,8 @@
     "dur": {
       "s1": 12.69,
       "s2": 18.09,
-      "s3": 56.98,
-      "s4": 25.9,
+      "s3": 57.95,
+      "s4": 27.49,
       "s5": 21.77,
       "s6": 13.31,
       "s7": 45.88,
@@ -900,25 +913,25 @@
         "end": 15.872
       },
       "s3": {
-        "c1": 4.517,
-        "m1": 10.995,
-        "c2": 13.875,
-        "m2": 15.5,
-        "c3": 19.587,
-        "m3": 26.959,
-        "c4": 36.329,
-        "m4": 36.944,
-        "c5": 42.865,
-        "m5": 46.383,
-        "f": 49.436,
-        "end": 54.742
+        "c1": 4.552,
+        "m1": 6.409,
+        "c2": 10.705,
+        "m2": 16.487,
+        "c3": 19.482,
+        "m3": 26.239,
+        "c4": 35.911,
+        "m4": 36.48,
+        "c5": 43.097,
+        "m5": 47.231,
+        "f": 50.029,
+        "end": 55.717
       },
       "s4": {
-        "p": 4.9,
-        "m": 7.663,
-        "b": 10.786,
-        "mc": 15.419,
-        "end": 23.673
+        "p": 4.912,
+        "m": 7.617,
+        "b": 10.833,
+        "mc": 15.627,
+        "end": 25.252
       },
       "s5": {
         "k": 4.227,
@@ -944,8 +957,8 @@
     "script": {
       "s1": "dua ribu dua puluh enam. Three key initiatives.",
       "s2": "Di awal tahun dua ribu dua puluh enam, kita menetapkan tiga prioritas utama. Meningkatkan efektivitas collection. Mengoptimalkan cost. Dan memperkuat kapabilitas manpower.",
-      "s3": "Pertama. Collection Effectiveness. Delinquency sembilan puluh plus, membaik, dari satu koma empat satu persen, menjadi satu koma tiga dua persen. Delinquency tiga puluh plus berada di tiga koma tujuh tiga persen, mendekati budget. Rata-rata WO Recovery per bulan, naik, dari sembilan belas koma enam, menjadi dua puluh satu koma tiga miliar rupiah, dengan akumulasi dua ratus dua belas koma lima miliar rupiah sampai Oktober. WO In tujuh ratus delapan puluh koma lima miliar rupiah, di bawah budget. Dan Lor, membaik, dari empat belas persen, menjadi tujuh koma empat empat persen. Seluruh angka dua ribu dua puluh enam adalah performa sampai Oktober.",
-      "s4": "Kedua. Collection Cost Optimization. Realisasi cost sampai Oktober berada di sembilan puluh satu persen dari plan, dan cost of credit turun, dari empat koma tiga dua persen, menjadi tiga koma sembilan dua persen. Cost terealisasi sesuai plan, secara efektif dan efisien.",
+      "s3": "Pertama. Collection Effectiveness. Delinquency tiga puluh plus berada di tiga koma enam tujuh persen, di bawah budget. Delinquency sembilan puluh plus, membaik, dari satu koma empat satu persen, menjadi satu koma dua tujuh persen. Rata-rata WO Recovery per bulan, naik, dari sembilan belas koma enam, menjadi dua puluh satu koma enam miliar rupiah, dengan akumulasi dua ratus tiga puluh tujuh koma sembilan miliar rupiah sampai November. WO In delapan ratus lima puluh tiga koma tujuh miliar rupiah, di bawah budget. Dan Lor, membaik, dari empat belas persen, menjadi tujuh koma delapan persen. Seluruh angka dua ribu dua puluh enam adalah performa sampai November.",
+      "s4": "Kedua. Collection Cost Optimization. Realisasi cost sampai November berada di sembilan puluh satu persen dari plan, dan cost of credit turun, dari empat koma tiga dua persen, menjadi tiga koma sembilan dua persen. Cost terealisasi sesuai plan, secara efektif dan efisien.",
       "s5": "Ketiga. Manpower Capability. Dari manager dengan KPI di bawah dua koma dua lima pada dua ribu dua puluh lima, tiga belas manager, atau enam puluh dua persen, kini membaik dan keluar dari zona merah. Data sampai September.",
       "s6": "dua ribu dua puluh enam, telah kita selesaikan. Siap menghadapi tantangan, dua ribu dua puluh tujuh.",
       "s7": "Dan kini. Key Initiatives dua ribu dua puluh tujuh. Pertama, Collection Effectiveness Transformation. Meningkatkan cara kita menagih, melalui scored allocation, datamart terpadu, segment turnaround, dan channel mix. Kedua, Recovery Resolution and Acceleration. Mempercepat pemulihan dan penyelesaian, melalui debt sale, eksekusi NPL-WO, legal action, dan optimalisasi channel penjualan aset. Ketiga, Collection Productivity and Capability Transformation. Memperkuat siapa yang mengeksekusi, dan seberapa efisien.",
@@ -973,16 +986,16 @@
     "voDur": {
       "s1": 6.792,
       "s2": 17.189,
-      "s3": 56.085,
-      "s4": 24.999,
+      "s3": 57.051,
+      "s4": 26.593,
       "s5": 20.872,
       "s6": 12.513,
       "s7": 44.983,
       "s8": 8.02
     },
     "chars": {
-      "vo": 2860,
-      "ttsSent": 811
+      "vo": 2875,
+      "ttsSent": 1292
     },
     "voice": {
       "id": "I7sakys8pBZ1Z5f0UhT9",
@@ -1001,7 +1014,7 @@
       "assets/music/stems/stem07-resolve.mp3"
     ],
     "musicDur": {
-      "bgm-main": 205.09
+      "bgm-main": 207.65
     },
     "voLufsTarget": -25,
     "consistency": {
@@ -1021,17 +1034,17 @@
           "map": "dengan-tag"
         },
         "s3": {
-          "rawDur": 54.28,
-          "lufs": -27,
+          "rawDur": 55.25,
+          "lufs": -26.3,
           "f0": 181.8,
-          "rate": 11.22,
+          "rate": 11.24,
           "map": "dengan-tag"
         },
         "s4": {
-          "rawDur": 23.22,
-          "lufs": -25.5,
-          "f0": 190.5,
-          "rate": 11.32,
+          "rawDur": 24.79,
+          "lufs": -28.9,
+          "f0": 181.8,
+          "rate": 10.55,
           "map": "dengan-tag"
         },
         "s5": {
@@ -1065,18 +1078,15 @@
       },
       "retried": [],
       "outliersAfter": [],
-      "takes": [
-        "assets/vo/scene2-takeA.mp3",
-        "assets/vo/scene2-takeB.mp3"
-      ]
+      "takes": []
     },
     "musicFit": {
-      "loopSec": 15.27,
+      "loopSec": 17.81,
       "bpm": 94.33,
       "originalDropSec": 179
     },
     "bus": {
-      "duration": 204.04,
+      "duration": 206.6,
       "sfxKept": 42,
       "sfxDropped": [
         "applause@s6:end"
@@ -1086,8 +1096,8 @@
         {
           "s": "s1",
           "dur": 12.7,
-          "musikTanpaVO": -23.1,
-          "musikTermix": -26,
+          "musikTanpaVO": -23,
+          "musikTermix": -25.9,
           "musikSaatVO": -31,
           "sfxSaja": -31,
           "VO": -13.8,
@@ -1097,9 +1107,9 @@
         {
           "s": "s2",
           "dur": 18.1,
-          "musikTanpaVO": -20.5,
-          "musikTermix": -28.4,
-          "musikSaatVO": -28.4,
+          "musikTanpaVO": -20.4,
+          "musikTermix": -28.3,
+          "musikSaatVO": -28.3,
           "sfxSaja": -40.5,
           "VO": -13.9,
           "mix": -13.8,
@@ -1107,10 +1117,10 @@
         },
         {
           "s": "s3",
-          "dur": 57,
-          "musikTanpaVO": -19.6,
-          "musikTermix": -27.5,
-          "musikSaatVO": -27.5,
+          "dur": 58,
+          "musikTanpaVO": -19.4,
+          "musikTermix": -27.4,
+          "musikSaatVO": -27.4,
           "sfxSaja": -42.1,
           "VO": -13.8,
           "mix": -13.7,
@@ -1118,32 +1128,32 @@
         },
         {
           "s": "s4",
-          "dur": 25.9,
-          "musikTanpaVO": -19.4,
-          "musikTermix": -27.1,
-          "musikSaatVO": -27.4,
+          "dur": 27.5,
+          "musikTanpaVO": -19.3,
+          "musikTermix": -27.2,
+          "musikSaatVO": -27.3,
           "sfxSaja": -42.2,
           "VO": -13.8,
-          "mix": -13.9,
+          "mix": -13.8,
           "status": "ok"
         },
         {
           "s": "s5",
           "dur": 21.8,
-          "musikTanpaVO": -17.6,
-          "musikTermix": -25.5,
+          "musikTanpaVO": -17.5,
+          "musikTermix": -25.4,
           "musikSaatVO": -25.5,
           "sfxSaja": -41.4,
           "VO": -13.8,
-          "mix": -14,
+          "mix": -13.9,
           "status": "ok"
         },
         {
           "s": "s6",
           "dur": 13.3,
-          "musikTanpaVO": -14.6,
+          "musikTanpaVO": -14.5,
           "musikTermix": -22.4,
-          "musikSaatVO": -22.8,
+          "musikSaatVO": -22.7,
           "sfxSaja": -37.6,
           "VO": -13.9,
           "mix": -15.4,
@@ -1152,23 +1162,23 @@
         {
           "s": "s7",
           "dur": 45.9,
-          "musikTanpaVO": -13.7,
+          "musikTanpaVO": -13.6,
           "musikTermix": -21.6,
-          "musikSaatVO": -21.7,
+          "musikSaatVO": -21.6,
           "sfxSaja": -39.6,
           "VO": -13.8,
-          "mix": -13.9,
+          "mix": -13.8,
           "status": "ok"
         },
         {
           "s": "s8",
           "dur": 9.4,
-          "musikTanpaVO": -20.9,
-          "musikTermix": -28.3,
-          "musikSaatVO": -28.6,
+          "musikTanpaVO": -20.8,
+          "musikTermix": -28.2,
+          "musikSaatVO": -28.5,
           "sfxSaja": -40.1,
           "VO": -13.9,
-          "mix": -14,
+          "mix": -14.1,
           "status": "ok"
         }
       ]
@@ -1233,10 +1243,10 @@
     "better": "down"
   },
   "scene3": {
-    "_catatan": "Urutan kartu = urutan disebut di VO (vo.txt scene 3).",
+    "_catatan": "Urutan kartu = urutan disebut di VO (vo.txt scene 3): 30+ pertama, lalu 90+, WO Recovery, WO In, LOR.",
     "order": [
-      "delq90",
       "delq30",
+      "delq90",
       "woRecovery",
       "woIn",
       "lor"
@@ -1263,6 +1273,20 @@
       "PERINGATAN: jumlah manager dengan KPI < 2,25 secara keseluruhan NAIK dari 25 (dari 150 manager) pada 2025 menjadi 63 (dari 155 manager) pada 2026. Jangan menyatakan bahwa kelompok KPI rendah mengecil.",
       "Satu manager hanya sedikit di atas ambang (2,258).",
       "Rata-rata KPI nasional Jan-Sep turun dari 2,64 ke 2,37; penyebabnya belum diverifikasi."
+    ]
+  },
+  "notes": {
+    "s3": [
+      "Sumber: COC 202611, sheet BFI_ALL, cutoff Nov-26, satuan Rp juta.",
+      "Delinquency 30+ masih naik 0,23 pp dibanding Des 2025 (3,44% ke 3,67%), tetapi di bawah budget 3,75%.",
+      "WO In (% ENR) naik dari 3,23% ke 3,49% tetapi di bawah budget 3,68%.",
+      "WO Recovery YTD Rp237,9 M baru 85% dari budget YTD Rp278,6 M: jangan diklaim melampaui plan.",
+      "LOR YTD 7,80%, naik tipis dari 7,44% (Okt) karena LOR bulan November 11,28%; tetap membaik dibanding Des 2025 (14,04%)."
+    ],
+    "s4": [
+      "Sumber: COC 202611, sheet BFI_ALL, cutoff Nov-26, satuan Rp juta.",
+      "Realisasi cost vs plan 90,68% (COC YTD 960.165 / budget YTD 1.058.807), tampil 91%.",
+      "COC YTD 3,92% sama dengan posisi Oktober."
     ]
   }
 }

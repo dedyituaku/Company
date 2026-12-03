@@ -64,7 +64,7 @@ const mmss = (t) => `${String(Math.floor(t / 60)).padStart(2, "0")}:${(t % 60).t
 const VISUAL = {
   s1: "Lighting panggung menyala dan konvergen; impact + judul '3 Key Initiatives' lalu tahun.",
   s2: "Tiga kartu prioritas muncul bergantian sesuai kata yang disebut.",
-  s3: "Key Initiative 1: lima kartu KPI (Delinq 90+, 30+, WO Recovery, WO In, LOR) muncul saat namanya disebut; counter berjalan saat angka disebut; chip: amber netral untuk Budget, hijau hanya untuk yang membaik. DATA AKTUAL.",
+  s3: "Key Initiative 1: lima kartu KPI (Delinq 30+, 90+, WO Recovery, WO In, LOR) muncul saat namanya disebut; counter berjalan saat angka disebut; chip: amber netral untuk Budget, hijau hanya untuk yang membaik. DATA AKTUAL.",
   s4: "Key Initiative 2: satu kartu besar Realisasi Cost vs Plan (angka, bar, garis Target), lalu chip COC YTD. DATA AKTUAL.",
   s5: "Key Initiative 3: satu kartu ring 62% (manager dengan KPI < 2,25 pada 2025 yang membaik); chip hijau satu-satunya. DATA AKTUAL.",
   s6: "'Telah Kita Selesaikan' lalu kilatan dan 'Ready for New Challenges'.",
@@ -107,7 +107,14 @@ ${d.meta.source.catatan}
 |-----|-----------|------------------|--------|---------------|------|
 ${kpiRows.join("\n")}
 
-Footnote layar (scene 3-4): ${d.meta.footnote}
+Footnote layar (scene 3-4): ${d.meta.footnote.replace("{m}", d.meta.ytdMonth)}
+
+## Catatan internal scene 3-4 (tidak tampil di video)
+Scene 3:
+${(d.notes?.s3 || []).map((n, i) => `${i + 1}. ${n}`).join("\n")}
+
+Scene 4:
+${(d.notes?.s4 || []).map((n, i) => `${i + 1}. ${n}`).join("\n")}
 Footnote layar (scene 5): ${d.scene5.footnote.replace("{r}", d.scene5.recorded).replace("{m}", d.scene5.missing)}
 
 ## Scene 5 - catatan data (sumber: ${d.scene5.source})

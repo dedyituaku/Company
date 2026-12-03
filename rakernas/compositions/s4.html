@@ -66,16 +66,17 @@
     const C = D.audio.cues.s4, DUR = D.audio.dur.s4;   // C = detik cue VO di dalam scene (data.json > audio)
     const dec = (...v) => Math.max(...v.map((x) => (String(x).split(".")[1] || "").length));
     const fmt = (v, d) => v.toFixed(d).replace(".", ",");
+    const fmtId = (v, d) => { const [i, f] = v.toFixed(d).split("."); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (f ? "," + f : ""); };   // 1.058,8
     const q = (s) => document.querySelector(s), qa = (s) => document.querySelectorAll(s);
     qa(".s4-ya").forEach((e) => (e.textContent = M.yearAfter));
     if (M.showDummyMarkers && (M.dummyScenes || []).includes("s4")) { const d = q("#s4-dummy"); d.style.display = "block"; d.textContent = M.dummyBadgeText; }
 
     // Satu kartu besar: realisasi cost vs plan (2026* saja; tidak ada pembanding 2025) + chip COC YTD
-    const c = D.costVsPlan, coc = D.cocYtd, dc = dec(c.after), dcoc = dec(coc.before, coc.after);
+    const c = D.costVsPlan, coc = D.cocYtd, dc = c.decimals ?? dec(c.after), dcoc = dec(coc.before, coc.after);
     q("#s4-l1").textContent = c.label;
     q("#s4-n1").textContent = fmt(0, dc); q("#s4-u1").textContent = c.unit;
     q("#s4-tlab").textContent = "Target " + fmt(c.target, 0) + c.unit;
-    if (c.sub) q("#s4-sub").textContent = c.sub.tpl.replace("{v1}", fmt(c.sub.v1, dec(c.sub.v1))).replace("{v2}", fmt(c.sub.v2, dec(c.sub.v2)));
+    if (c.sub) q("#s4-sub").textContent = c.sub.tpl.replace("{v1}", fmtId(c.sub.v1, dec(c.sub.v1))).replace("{v2}", fmtId(c.sub.v2, dec(c.sub.v2)));
     const chip = q("#s4-cocchip");
     chip.textContent = coc.label + " " + fmt(coc.before, dcoc) + coc.unit + " → " + fmt(coc.after, dcoc) + coc.unit;
     chip.classList.add((coc.better === "down") === (coc.after < coc.before) ? "up" : "bad");   // hijau hanya bila membaik
