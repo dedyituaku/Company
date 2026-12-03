@@ -66,12 +66,12 @@
     // berkas dari atas (menyatu ke logo saat conv = 1)
     tops.forEach((b, i) => {
       const sway = Math.sin(2 * Math.PI * b.f * t + b.ph) * 120, ax = mix(b.ax + sway, 960, S.conv), ay = mix(880, 470, S.conv);
-      beam(b.x, -30, ax - b.x, ay + 30, mix(1100, 760, S.conv), mix(46, 30, S.conv), mix(260, 150, S.conv), rgb, Math.min(0.9, L * (0.5 + 0.5 * Math.sin(t * 0.4 + b.ph)) * (0.5 + 0.5 * (1 - S.up * 0.6))));
+      beam(b.x, -30, ax - b.x, ay + 30, mix(1100, 760, S.conv), mix(46, 30, S.conv), mix(260, 150, S.conv), rgb, Math.min(0.55, 0.62 * L * (0.5 + 0.5 * Math.sin(t * 0.4 + b.ph)) * (0.5 + 0.5 * (1 - S.up * 0.6))));
     });
     // sinar dari gembok (S1)
     if (S.ray > 0.01) for (let k = 0; k < 26; k++) { const a = (2 * Math.PI * k) / 26 + t * 0.04, len = (420 + 60 * Math.sin(k * 2.1)) * (0.4 + 0.6 * S.ray); beam(960, 430, Math.sin(-a) * -1, Math.cos(a) * -1 * -1, len, 4, 46, "255,226,150", 0.34 * S.ray); }
     // tiga berkas naik dari panel, menyatu ke atas (S2 akhir, latar S3)
-    if (S.up > 0.01) PANEL_X.forEach((x) => beam(x, 880, 960 - x, -1000, 1100 * (0.35 + 0.65 * S.up), 120, 40, "255,222,140", 0.5 * S.up));
+    if (S.up > 0.01) PANEL_X.forEach((x) => beam(x, 880, 960 - x, -1000, 1100 * (0.35 + 0.65 * S.up), 120, 40, "255,222,140", 0.3 * S.up));
     // debu (terang bila dekat cahaya)
     dust.forEach((d) => {
       const x = ((d.x + d.vx * t) % W + W) % W, y = 60 + (((d.y - 60 + d.vy * t) % 940) + 940) % 940, tw = 0.7 + 0.3 * Math.sin(t * 1.7 + d.ph);
