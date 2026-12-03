@@ -1179,15 +1179,15 @@
   },
   "renders": {
     "latest": {
-      "id": "ba63372a-a564-4e17-9695-7ecc26d6bad4",
-      "completedAt": 1796276832823,
-      "output": "/tmp/claude-0/-home-user-company/ef785017-7846-5e8e-951f-269c537da69b/scratchpad/raw-closing-v12.mp4",
+      "id": "49e86c1b-3e0c-4eaf-b724-73bbf4f983e2",
+      "completedAt": 1796281134796,
+      "output": "/tmp/claude-0/-home-user-company/ef785017-7846-5e8e-951f-269c537da69b/scratchpad/raw-v12b.mp4",
       "status": "completed",
-      "revision": "27bb2adb-bf63-4fbc-80a5-f954ab2f1eb1"
+      "revision": "29c77b29-7602-4669-a172-a29f8752787b"
     },
     "retainedRevisions": [
-      "27bb2adb-bf63-4fbc-80a5-f954ab2f1eb1",
-      "d380ca35-5083-486f-9ba1-b8ff311edb08"
+      "29c77b29-7602-4669-a172-a29f8752787b",
+      "27bb2adb-bf63-4fbc-80a5-f954ab2f1eb1"
     ]
   },
   "pendingArtifactCleanup": []
