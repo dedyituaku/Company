@@ -16,7 +16,7 @@ import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { numWords } from "./lib/numwords.mjs";
+import { numWords, intWords } from "./lib/numwords.mjs";
 
 process.chdir(dirname(fileURLToPath(import.meta.url)));
 const args = process.argv.slice(2);
@@ -57,6 +57,12 @@ function renderExpr(expr) {
     const e = get(m[1]); if (!e) throw new Error(`data.json tidak punya "${m[1]}"`);
     return e.after < e.before ? m[2] : m[3];
   }
+  if ((m = /^rpT:([\w.]+)(?::([tm]))?$/.exec(expr))) {   // 1,020 (triliun): "satu triliun" (:t) + "dua puluh miliar" (:m)
+    const v = get(m[1]); if (v == null) throw new Error(`data.json tidak punya "${m[1]}"`);
+    const tril = Math.floor(v + 1e-9), mil = Math.round((v - tril) * 1000);
+    const t = intWords(tril) + " triliun", mm = mil ? intWords(mil) + " miliar" : "";
+    return m[2] === "t" ? t : m[2] === "m" ? mm : (t + " " + mm).trim();
+  }
   if ((m = /^txt:([\w.]+)$/.exec(expr))) {
     const v = get(m[1]); if (v == null) throw new Error(`data.json tidak punya "${m[1]}"`);
     return String(v).replace(/\s*&\s*/g, " and ");
@@ -74,22 +80,22 @@ function renderExpr(expr) {
 
 function parseVo() {
   const lines = readFileSync("vo.txt", "utf8").split(/\r?\n/);
-  const pron = [], scenes = [];
+  const pron = [], scenes = [], closingScenes = [];
   let mode = null, cur = null;
   for (const raw of lines) {
     const line = raw.trim();
     if (!line || line.startsWith("#")) continue;
     if (/^\[PRONUNCIATION\]/i.test(line)) { mode = "pron"; continue; }
-    const h = /^\[SCENE\s+(\d+)([^\]]*)\]/i.exec(line);
+    const h = /^\[(SCENE|CLOSING)\s+(\d+)([^\]]*)\]/i.exec(line);
     if (h) {
-      cur = { n: +h[1], lead: 1, min: 6, tpl: "" };
-      for (const kv of h[2].split("|")) { const m = /(\w+)\s*=\s*([\d.]+)/.exec(kv); if (m) cur[m[1]] = +m[2]; }
-      scenes.push(cur); mode = "scene"; continue;
+      cur = { n: +h[2], lead: 1, min: 6, tpl: "", closing: /closing/i.test(h[1]) };
+      for (const kv of h[3].split("|")) { const m = /(\w+)\s*=\s*([\d.]+)/.exec(kv); if (m) cur[m[1]] = +m[2]; }
+      (cur.closing ? closingScenes : scenes).push(cur); mode = "scene"; continue;
     }
     if (mode === "pron") { const m = /^(.+?)\s*=\s*(.+)$/.exec(line); if (m) pron.push([m[1].trim(), m[2].trim()]); }
     else if (mode === "scene" && cur) cur.tpl += (cur.tpl ? " " : "") + line;
   }
-  return { pron, scenes };
+  return { pron, scenes, closingScenes };
 }
 
 const TAG = /<break[^>]*\/>/g;   // tag jeda ElevenLabs dipakai apa adanya di teks TTS; dibuang dari teks tampil/konteks
@@ -110,6 +116,8 @@ function renderScene(sc, pron) {
 
 const vo = parseVo();
 const SCENES = vo.scenes.map((s) => renderScene(s, vo.pron)).sort((a, b) => a.n - b.n);
+const CLOSING = vo.closingScenes.map((s) => ({ ...renderScene(s, vo.pron), gap: s.gap })).sort((a, b) => a.n - b.n);
+for (const s of CLOSING) s.chars = s.clean.length;
 if (SCENES.length !== 8) die(`vo.txt harus berisi 8 scene, ditemukan ${SCENES.length}.`);
 // marker dihitung terhadap teks sebelum normalisasi spasi; hitung ulang dari clean yang dikirim
 for (const s of SCENES) s.chars = s.clean.length;
@@ -120,7 +128,8 @@ if (DRY) {
   for (const s of SCENES) {
     console.log(`SCENE ${s.n} (${s.chars} karakter, jeda ${s.breakSec.toFixed(1)}s, lead ${s.lead}s, min ${s.min}s)\n  ucap : ${s.clean}\n  marker: ${s.markers.map((m) => m.name).join(", ") || "-"}\n`);
   }
-  console.log(`Total karakter TTS: ${totalChars}`);
+  for (const s of CLOSING) console.log(`CLOSING ${s.n} (${s.chars} karakter, jeda ${s.breakSec.toFixed(1)}s, lead ${s.lead}s, min ${s.min}s, gap ${s.gap})\n  ucap : ${s.clean}\n  marker: ${s.markers.map((m) => m.name).join(", ") || "-"}\n`);
+  console.log(`Total karakter TTS opening: ${totalChars}; closing: ${CLOSING.reduce((a, x) => a + x.chars, 0)}`);
   process.exit(0);
 }
 
@@ -315,8 +324,9 @@ const metrics = {};   // metrik konsistensi per scene
 const voDur = {}, cuesVo = {};
 let ttsChars = 0, lastMapMode = "-";
 function genScene(s, locators, opt = {}) {
-  const prev = SCENES.find((x) => x.n === s.n - 1), next = SCENES.find((x) => x.n === s.n + 1);
-  const body = { text: s.clean, model_id: EL.modelId, voice_settings: opt.settings || sceneVoice(s.n) };   // eleven_multilingual_v2 saja
+  const LIST = opt.list || SCENES;
+  const prev = LIST.find((x) => x.n === s.n - 1), next = LIST.find((x) => x.n === s.n + 1);
+  const body = { text: s.clean, model_id: EL.modelId, voice_settings: opt.settings || (opt.list ? voiceSettings() : sceneVoice(s.n)) };   // eleven_multilingual_v2 saja
   if (locators.length) body.pronunciation_dictionary_locators = locators;
   // request stitching: konteks scene sebelum/sesudah agar intonasi menyambung
   if (prev) body.previous_text = prev.stripped.slice(-300);
@@ -339,6 +349,7 @@ function genScene(s, locators, opt = {}) {
     cues[mk.name] = +Math.min(st[Math.min(m.idx, st.length - 1)], rawDur).toFixed(3);
   }
   cues.end = +Math.max(en[en.length - 1], rawDur - 0.05).toFixed(3);
+  if (opt.collect) { opt.collect[opt.id] = { dur: +dur.toFixed(3), rawDur: +rawDur.toFixed(3), cues, map: mode, f0: +f0Median(rawFile).toFixed(1) }; return { ok: true }; }
   const id = sceneId(s.n);
   voDur[id] = +dur.toFixed(3); cuesVo[id] = cues; lastMapMode = mode;
   const speech = Math.max(1, rawDur - s.breakSec);
@@ -418,6 +429,47 @@ if (want("vo")) {
   die("Timing scene belum ada: jalankan VO dulu (tanpa --only, atau --only=vo) sebelum SFX/musik.");
 }
 
+// ---------- 1b. VO CLOSING (--only=closing): 4 scene, durasi scene = durasi VO aktual ----------
+if (ONLY && (ONLY.includes("closing") || ONLY.includes("closing-timing"))) {
+  const TIMING_ONLY = ONLY.includes("closing-timing");
+  const CL = data.closing; if (!CL) die("data.json > closing tidak ada.");
+  const locators = TIMING_ONLY ? [] : ensureDictionary(), got = {};
+  mkdirSync("assets/vo/raw", { recursive: true });
+  for (const s of CLOSING) {
+    const id = "c" + s.n;
+    if (TIMING_ONLY) {   // hitung ulang timing dari VO yang sudah ada (tanpa TTS)
+      const keep = [...s.markers.map((m) => m.name), "end"];
+      got[id] = { dur: CL.audio.voDur[id], rawDur: 0, map: "-", f0: 0, cues: Object.fromEntries(keep.map((k) => [k, +(CL.audio.cues[id][k] - CL.audio.lead[id]).toFixed(3)])) };
+      continue;
+    }
+    process.stdout.write(`VO closing ${s.n}: ${s.chars} karakter ... `);
+    const g = genScene(s, locators, { list: CLOSING, file: `assets/vo/closing-scene${s.n}.mp3`, raw: `assets/vo/raw/closing-scene${s.n}.mp3`, collect: got, id });
+    if (g.error) die(`TTS closing ${s.n} gagal (${g.error})`, 5);
+    console.log(`${got[id].dur.toFixed(2)} dtk (suara ${got[id].rawDur}), F0 ${got[id].f0} Hz, cue [${got[id].map}]: ${Object.entries(got[id].cues).map(([k, v]) => k + "=" + v).join(" ")}`);
+  }
+  let t = 0; const cscenes = [], dur = {}, lead = {}, voDur = {}, cues = {}, script = {}, slots = [];
+  for (const s of CLOSING) {
+    const id = "c" + s.n, gp = s.gap ?? EL.gapAfterVo, d0 = +Math.max(s.min, s.lead + got[id].dur + gp).toFixed(2);
+    cscenes.push({ id, start: +t.toFixed(2), end: +(t + d0).toFixed(2) });
+    dur[id] = d0; lead[id] = s.lead; voDur[id] = got[id].dur; script[id] = s.display;
+    cues[id] = Object.fromEntries(Object.entries(got[id].cues).map(([k, v]) => [k, +(v + s.lead).toFixed(3)]));
+    slots.push({ scene: s.n, id, file: `assets/vo/closing-scene${s.n}.mp3`, start: +(t + s.lead).toFixed(3), dur: got[id].dur });
+    t += d0;
+  }
+  // cue turunan (mis. kemunculan nama initiative): from + off, atau mid antara dua cue
+  for (const dc of CL.derivedCues || []) { const c = cues[dc.scene]; c[dc.name] = +(dc.mid ? (c[dc.mid[0]] + c[dc.mid[1]]) / 2 + (dc.off || 0) : c[dc.from] + (dc.off || 0)).toFixed(3); }
+  // samakan level VO closing dengan opening (target = median opening)
+  const target = data.audio.voLufsTarget ?? -25;
+  slots.forEach((sl) => { const L = measureLufs(sl.file); sl.lufs = L; sl.gain = +Math.min(1.58, Math.max(0.63, 10 ** ((target - L) / 20))).toFixed(3); });
+  CL.timing = { total: +t.toFixed(2), scenes: cscenes };
+  CL.audio = { lead, dur, voDur, cues, script, generated: true };
+  CL.vo = { slots };
+  data.elevenlabs = saveEL();
+  writeFileSync("data.json", JSON.stringify(data, null, 2) + "\n");
+  console.log(`\nTiming closing: total ${CL.timing.total} dtk -> ` + cscenes.map((x) => `${x.id} ${x.start}-${x.end}`).join(", "));
+  console.log(`Karakter closing dikirim: ${CLOSING.reduce((a, x) => a + x.chars, 0)}`);
+}
+
 // ---------- 2. SOUND EFFECTS ----------
 // Mentah dari API disimpan di assets/sfx/raw/NAMA.mp3 (tidak dibuat ulang bila sudah ada); versi olahan (fade in singkat,
 // reverb + ekor panjang untuk hit besar) ditulis ke assets/sfx/NAMA.mp3 dan itu yang dipakai timeline.
@@ -463,6 +515,39 @@ if (want("sfx")) {
     audio.sources.sfx[x.name] = "elevenlabs";
     console.log(`SFX ${x.name}: olah (fade in + reverb/ekor) -> ${data.sfx.files[x.name].dur} dtk, puncak ${data.sfx.files[x.name].peak} dtk`);
   }
+}
+
+// ---------- 2b. SFX CLOSING (--only=closing-sfx): hasil API (AI) -> assets/sfx/closing-*.wav (PLACEHOLDER, ganti SFX berlisensi dengan nama file sama) ----------
+if (ONLY && ONLY.includes("closing-sfx")) {
+  mkdirSync("assets/sfx/raw", { recursive: true });
+  data.sfx.files = data.sfx.files || {}; audio.sources = audio.sources || { sfx: {}, music: {} };
+  const wavOut = (inp, out, af) => { const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", inp, ...(af ? ["-af", af] : []), "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", out], { encoding: "utf8" }); if (r.status !== 0) throw new Error("wav " + out + ": " + r.stderr); };
+  const peakNorm = (f) => { const vd = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", f, "-af", "volumedetect", "-f", "null", "-"], { encoding: "utf8" }); const pk = parseFloat(/max_volume:\s+(-?[\d.]+) dB/.exec(vd.stderr)?.[1]); return Number.isFinite(pk) ? `volume=${(-3 - pk).toFixed(2)}dB` : ""; };
+  for (const x of data.closing.sfxList) {
+    const raw = `assets/sfx/raw/${x.name}.mp3`;
+    if (!existsSync(raw)) {
+      process.stdout.write(`SFX ${x.name} (${x.duration} dtk) ... `);
+      const r = api("POST", `/v1/sound-generation?output_format=${EL.outputFormat}`, { text: x.prompt, duration_seconds: x.duration, prompt_influence: 0.6 });
+      if (r.netFail || r.status !== 200) { console.log("GAGAL: " + (r.netFail ? r.err : `HTTP ${r.status}: ${detail(r)}`)); continue; }
+      writeFileSync(raw, r.buf); console.log("ok");
+    }
+    const fade = `afade=t=in:d=0.005,afade=t=out:st=${Math.max(0, ffprobeDur(raw) - 0.25).toFixed(3)}:d=0.25`;
+    if (x.pitched) {
+      // nada dasar -> selaraskan ke D (kunci bed D minor) lalu turunan minor triad (0, +3, +7 semiton)
+      const f0 = f0Median(raw), st0 = 0, notes = [0, 3, 7];   // nada dasar apa adanya + interval minor triad (0, +3, +7); kesesuaian dengan kunci D belum diverifikasi
+      const mk = (name, st) => { const tmpf = join(tmp, name + ".wav"); wavOut(raw, tmpf, `rubberband=pitch=${(2 ** (st / 12)).toFixed(5)},${fade}`); return tmpf; };
+      const parts = notes.map((n, i) => mk(x.pitched[i], st0 + n));
+      for (let i = 0; i < 3; i++) { wavOut(parts[i], `assets/sfx/${x.pitched[i]}.wav`, peakNorm(parts[i])); }
+      if (x.pitched[3]) { const ch = join(tmp, "chord.wav"); spawnSync("ffmpeg", ["-v", "error", "-y", ...parts.flatMap((p) => ["-i", p]), "-filter_complex", "amix=inputs=3:normalize=0", ch]); wavOut(ch, `assets/sfx/${x.pitched[3]}.wav`, peakNorm(ch)); }
+      for (const nm of x.pitched) { data.sfx.files[nm] = { file: `${nm}.wav`, ...analyze(`assets/sfx/${nm}.wav`) }; audio.sources.sfx[nm] = "elevenlabs-api (AI, placeholder; interval minor triad)"; }
+      console.log(`  ${x.pitched.join(", ")}: f0 dasar ${f0.toFixed(0)} Hz, geser ${st0} semiton`);
+    } else {
+      wavOut(raw, `assets/sfx/${x.name}.wav`, `${fade},${peakNorm(raw)}`.replace(/,$/, ""));
+      data.sfx.files[x.name] = { file: `${x.name}.wav`, ...analyze(`assets/sfx/${x.name}.wav`) }; audio.sources.sfx[x.name] = "elevenlabs-api (AI, placeholder)";
+    }
+  }
+  data.elevenlabs = saveEL(); writeFileSync("data.json", JSON.stringify(data, null, 2) + "\n");
+  console.log("SFX closing selesai.");
 }
 
 // ---------- 3. MUSIK: SATU bed kontinu assets/music/bgm.mp3 ----------

@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; color: #fff; }
+    #c4-all { position: absolute; inset: 0; }
+    #c4-logo { position: absolute; left: 810px; top: 70px; width: 300px; height: 300px; border-radius: 34px; overflow: hidden; background: #fff; opacity: 0;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.25), 0 0 70px rgba(120,175,255,0.55), 0 0 160px rgba(47,128,237,0.35); display: grid; place-items: center; }
+    #c4-logo img { display: block; width: 300px; height: 300px; object-fit: contain; }
+    #c4-logo.ph b { font-weight: 900; font-size: 96px; color: #0a1628; }
+    #c4-rule { position: absolute; left: 880px; top: 430px; width: 160px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #d4a537, #2f80ed); opacity: 0; transform-origin: 50% 50%; }
+    #c4-text { position: absolute; left: 0; right: 0; top: 480px; text-align: center; font-weight: 800; font-size: 76px; line-height: 1.1; letter-spacing: -0.015em; text-shadow: 0 4px 40px rgba(3,8,20,0.85); opacity: 0; }
+    #c4-year { position: absolute; left: 0; right: 0; top: 620px; text-align: center; font-weight: 900; font-size: 240px; line-height: 1; letter-spacing: -0.04em; color: #d4a537; text-shadow: 0 0 70px rgba(212,165,55,0.55), 0 4px 30px rgba(3,8,20,0.85); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="c4" data-width="1920" data-height="1080">
+    <div id="c4-all">
+      <div id="c4-logo"></div>
+      <div id="c4-rule"></div>
+      <div id="c4-text"></div>
+      <div id="c4-year"></div>
+    </div>
+  </div>
+  <script>
+    const D = window.RAKERNAS_DATA, M = D.meta, CL = D.closing, E = CL.end, C = CL.audio.cues.c4, DUR = CL.audio.dur.c4, q = (s) => document.querySelector(s);
+    const logo = q("#c4-logo");
+    if (M.logoExists) logo.innerHTML = '<img src="' + M.logoFile + '" alt="BFI">'; else { logo.classList.add("ph"); logo.innerHTML = "<b>" + M.logoText + "</b>"; }
+    q("#c4-text").textContent = E.text;
+    q("#c4-year").textContent = E.sub.replace("{y}", CL.year);
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c4-logo", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power2.out" }, 0.5);                         // chime pada 0.6
+    tl.fromTo("#c4-rule", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.7, ease: "power3.out", immediateRender: false }, C.t - 0.3);
+    tl.fromTo("#c4-text", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out", immediateRender: false }, C.t);
+    tl.fromTo("#c4-year", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power4.out", immediateRender: false }, C.end - 0.3);
+    tl.fromTo("#c4-all", { opacity: 1 }, { opacity: 0, duration: E.fadeSec, ease: "power2.inOut", immediateRender: false }, DUR - E.fadeSec);
+    window.__timelines["c4"] = tl;
+  </script>
+</template>

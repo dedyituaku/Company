@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; color: #fff; }
+    #c1-all { position: absolute; inset: 0; }
+    #c1-top { position: absolute; left: 0; right: 0; top: 80px; text-align: center; font-weight: 800; font-size: 40px; letter-spacing: 0.3em; text-transform: uppercase; color: #d4a537; opacity: 0; }
+    #c1-lock { position: absolute; left: 810px; top: 250px; width: 300px; height: 300px; opacity: 0; filter: drop-shadow(0 0 40px rgba(255,214,120,0.55)); }
+    #c1-lock svg { width: 300px; height: 300px; overflow: visible; }
+    #c1-names { position: absolute; left: 0; right: 0; top: 600px; text-align: center; }
+    .c1-n { display: flex; align-items: center; justify-content: center; gap: 22px; height: 76px; font-weight: 700; font-size: 44px; letter-spacing: -0.005em; opacity: 0; text-shadow: 0 4px 30px rgba(3,8,20,0.9); }
+    .c1-n i { width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: 0 0 18px var(--c); display: block; }
+    #c1-tekad { position: absolute; left: 0; right: 0; top: 880px; text-align: center; font-weight: 900; font-size: 112px; line-height: 1; letter-spacing: 0.18em; color: #fff; text-shadow: 0 0 60px rgba(212,165,55,0.65), 0 4px 30px rgba(3,8,20,0.9); opacity: 0; }
+    #c1-tekad b { color: #d4a537; font-weight: 900; }
+  </style>
+  <div id="root" data-composition-id="c1" data-width="1920" data-height="1080">
+    <div id="c1-all">
+      <div id="c1-top"></div>
+      <div id="c1-lock">
+        <svg viewBox="0 0 300 300">
+          <defs>
+            <linearGradient id="c1g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="0.5" stop-color="#d4a537"/><stop offset="1" stop-color="#9a6d12"/></linearGradient>
+          </defs>
+          <g id="c1-shackle" style="transform-origin: 212px 140px;">
+            <path d="M92 140 V96 a58 58 0 0 1 116 0 V140" fill="none" stroke="url(#c1g)" stroke-width="22" stroke-linecap="round"/>
+          </g>
+          <rect x="52" y="136" width="196" height="150" rx="26" fill="url(#c1g)"/>
+          <rect x="52" y="136" width="196" height="150" rx="26" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3"/>
+          <circle cx="150" cy="196" r="20" fill="#0a1628"/>
+          <rect x="143" y="204" width="14" height="44" rx="6" fill="#0a1628"/>
+        </svg>
+      </div>
+      <div id="c1-names"></div>
+      <div id="c1-tekad">Ini <b>tekad</b> kita</div>
+    </div>
+  </div>
+  <script>
+    const D = window.RAKERNAS_DATA, CL = D.closing, C = CL.audio.cues.c1, DUR = CL.audio.dur.c1, q = (s) => document.querySelector(s);
+    const yr = CL.year;
+    q("#c1-top").textContent = CL.title.replace("{y}", yr);
+    const cols = ["#d4a537", "#6fa8ff", "#3ddc84"];
+    q("#c1-names").innerHTML = CL.names.map((n, i) => `<div class="c1-n" id="c1-n${i + 1}" style="--c:${cols[i]}"><i></i><span>${n}</span></div>`).join("");
+    const tl = gsap.timeline({ paused: true });
+    // gembok: tampil sebelum flash puncak, terbuka pada 1.8 (sinkron closing-lock-open)
+    tl.fromTo("#c1-lock", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 0.55);
+    tl.fromTo("#c1-lock", { y: 0 }, { y: 6, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.9);          // goyang halus saat tumbler (creak)
+    tl.fromTo("#c1-shackle", { y: 0, rotation: 0 }, { y: -34, rotation: -26, duration: 0.55, ease: "back.out(1.6)", immediateRender: false }, 1.8);
+    tl.fromTo("#c1-lock", { scale: 1 }, { scale: 1.08, duration: 0.5, ease: "power2.out", immediateRender: false }, 1.8);
+    tl.to("#c1-lock", { scale: 1, duration: 1.2, ease: "sine.inOut" }, 2.3);
+    tl.fromTo("#c1-top", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 2.2);
+    [C.n1, C.n2, C.n3].forEach((t, i) => tl.fromTo("#c1-n" + (i + 1), { opacity: 0, y: 22, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out", immediateRender: false }, t));
+    tl.fromTo("#c1-tekad", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power4.out", immediateRender: false }, C.e);
+    tl.fromTo("#c1-all", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.inOut", immediateRender: false }, DUR - 0.6);
+    window.__timelines["c1"] = tl;
+  </script>
+</template>

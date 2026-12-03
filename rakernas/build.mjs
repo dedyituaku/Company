@@ -127,3 +127,35 @@ writeFileSync("speaker-notes.md", notes);
 
 console.log(`data.js ditulis; logo asli: ${d.meta.logoExists}; total ${total} dtk; bus musik+SFX: ${busOk ? `assets/mix/bus.mp3 (${d.audio.bus?.sfxKept ?? "?"} SFX, master ${d.audio.bus?.masterGainDb ?? "?"} dB)` : "BELUM ADA"}`);
 console.log(`VO: ${d.audio.generated ? "ElevenLabs" : "placeholder senyap"} | Musik: ${d.audio.sources?.music?.[d.elevenlabs.music.name] ?? "?"} | SFX: ${Object.entries(d.audio.sources?.sfx || {}).filter(([, v]) => v === "elevenlabs").length} dari API`);
+
+// ---- CLOSING: speaker-notes-closing.md (composition terpisah closing.html; data.json > closing) ----
+if (d.closing?.timing) {
+  const cl = d.closing, cs = cl.timing.scenes;
+  const VIS = {
+    c1: "Flash putih, gembok emas terbuka; tiga nama initiative muncul saat disebut; 'Ini tekad kita'.",
+    c2: "Tiga kunci turun dan berputar sinkron kata 'data', 'aset', 'kapabilitas'; tiap panel membuka dengan ikon.",
+    c3: "COC 2027: hitung mundur ILUSTRATIF dari Rp 1,300 T ke 1,012; melewati 1,020 (ping) dan mengunci setelah VO selesai (BOOM).",
+    c4: "Logo, 'Mari kita berjuang dan wujudkan bersama', 2027; fade out. Tanpa tagline.",
+  };
+  const rowsC = cs.map((s, i) => `| ${i + 1} | ${mmss(s.start)} - ${mmss(s.end)} | ${(s.end - s.start).toFixed(1)} dtk | ${VIS[s.id]} | ${(cl.audio.script?.[s.id] || "-").replace(/\|/g, "\\|")} |`);
+  const cueC = cs.map((s) => `- **${s.id}**: ` + Object.entries(cl.audio.cues[s.id] || {}).map(([k, v]) => `${k} ${mmss(s.start + v)}`).join(", "));
+  const sfxC = (cl.sfxCues || []).map((c) => `- ${c.scene} @${c.t}${c.off ? (c.off > 0 ? "+" : "") + c.off : ""} : ${c.file} (${c.gainDb} dB) - ${c.note}`);
+  const nc = Object.entries(cl.notes || {}).map(([k, v]) => `${k}:\n${v.map((n, i) => `${i + 1}. ${n}`).join("\n")}`).join("\n\n");
+  writeFileSync("speaker-notes-closing.md", `# Speaker Notes - Closing Rakernas
+
+Digenerate otomatis oleh \`node build.mjs\` dari data.json > closing. Total ${mmss(cl.timing.total)} (${cl.timing.total} dtk). Durasi mengikuti VO aktual (ElevenLabs).
+
+| # | Waktu | Durasi | Visual / aksi | Narasi |
+|---|-------|--------|---------------|--------|
+${rowsC.join("\n")}
+
+## Titik sinkron (cue VO, waktu video closing)
+${cueC.join("\n")}
+
+## Cue sheet SFX (placeholder: AI API + closing-ticks sintesis)
+${sfxC.join("\n")}
+
+## Catatan internal (tidak tampil di video)
+${nc}
+`);
+}
