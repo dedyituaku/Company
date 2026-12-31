@@ -1,0 +1,63 @@
+1
+00:00:00,800 --> 00:00:03,383
+Behavior menunjukkan Performance.
+
+2
+00:00:08,500 --> 00:00:12,275
+Satu tim memulai pagi dengan strategi yang jelas.
+
+3
+00:00:12,275 --> 00:00:14,912
+Yang lain masih bersantai-santai.
+
+4
+00:00:16,500 --> 00:00:18,556
+Satu menyusun agenda.
+
+5
+00:00:18,556 --> 00:00:20,541
+Satu asyik mengobrol.
+
+6
+00:00:21,600 --> 00:00:23,807
+Tepat waktu bukan kebetulan.
+
+7
+00:00:23,807 --> 00:00:25,429
+Itu kebiasaan.
+
+8
+00:00:26,250 --> 00:00:31,250
+Bekerja sesuai SOP, menjalankan aktivitas sesuai Function.
+
+9
+00:00:31,250 --> 00:00:35,003
+Mendengar dengan sabar, mencari solusi.
+
+10
+00:00:35,003 --> 00:00:36,400
+Bukan sekadar menuntut.
+
+11
+00:00:36,400 --> 00:00:41,350
+Concern atas apa yang masih pending, bukan melupakan tanpa solusi.
+
+12
+00:00:41,350 --> 00:00:46,283
+Evaluasi hari ini, corrective action dapat segera dijalankan.
+
+13
+00:00:46,550 --> 00:00:48,966
+Yang ditunda, menumpuk.
+
+14
+00:00:49,150 --> 00:00:52,750
+Hari demi hari, kebiasaan membentuk hasil.
+
+15
+00:00:54,300 --> 00:00:57,330
+Disiplin hari ini menentukan cabang esok.
+
+16
+00:00:57,330 --> 00:00:59,188
+Mari bergerak bersama.
