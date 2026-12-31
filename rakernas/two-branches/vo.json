@@ -1,0 +1,7 @@
+{
+ "s1": ["Hari pertama. <break time=\"0.5s\" />", "Target yang sama. Tim yang sama kuat. <break time=\"0.4s\" />", "Kesempatan yang sama."],
+ "s2": ["Pukul delapan pagi. Satu cabang menentukan arah. <break time=\"0.5s\" />", "Satu cabang lagi berkata, santai, masih pagi. <break time=\"0.8s\" />", "Perbedaannya belum terlihat. <break time=\"0.6s\" />", "Belum."],
+ "s3": ["Hari ketiga.", "Hari kesepuluh.", "Hari kedua puluh. <break time=\"0.5s\" />", "Yang satu mengulang kebiasaan baik. Yang lain mengejar waktu yang sudah pergi. <break time=\"0.8s\" />", "Kemampuan bisa menyelamatkan satu hari. <break time=\"0.5s\" />", "Kebiasaan menentukan satu bulan."],
+ "s4": ["Di akhir bulan, hasil berbicara. <break time=\"1.5s\" />", "Dan yang menanggungnya bukan hanya pemimpin. <break time=\"0.5s\" />", "Tetapi seluruh tim."],
+ "s5": ["You have the same starting line. <break time=\"0.6s\" />", "But are you building the same future? <break time=\"1.5s\" />", "Which branch are you building?"]
+}

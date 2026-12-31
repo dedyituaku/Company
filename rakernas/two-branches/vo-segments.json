@@ -1,0 +1,126 @@
+{
+ "s1": [
+  {
+   "file": "assets/vo/s1-1.wav",
+   "dur": 1.376,
+   "speech": 1.022,
+   "text": "Hari pertama."
+  },
+  {
+   "file": "assets/vo/s1-2.wav",
+   "dur": 3.452,
+   "speech": 3.185,
+   "text": "Target yang sama. Tim yang sama kuat."
+  },
+  {
+   "file": "assets/vo/s1-3.wav",
+   "dur": 3.74,
+   "speech": 1.943,
+   "text": "Kesempatan yang sama."
+  }
+ ],
+ "s2": [
+  {
+   "file": "assets/vo/s2-1.wav",
+   "dur": 4.534,
+   "speech": 4.214,
+   "text": "Pukul delapan pagi. Satu cabang menentukan arah."
+  },
+  {
+   "file": "assets/vo/s2-2.wav",
+   "dur": 4.715,
+   "speech": 4.265,
+   "text": "Satu cabang lagi berkata, santai, masih pagi."
+  },
+  {
+   "file": "assets/vo/s2-3.wav",
+   "dur": 2.384,
+   "speech": 1.955,
+   "text": "Perbedaannya belum terlihat."
+  },
+  {
+   "file": "assets/vo/s2-4.wav",
+   "dur": 3.385,
+   "speech": 1.594,
+   "text": "Belum."
+  }
+ ],
+ "s3": [
+  {
+   "file": "assets/vo/s3-1.wav",
+   "dur": 1.271,
+   "speech": 1.149,
+   "text": "Hari ketiga."
+  },
+  {
+   "file": "assets/vo/s3-2.wav",
+   "dur": 1.554,
+   "speech": 1.432,
+   "text": "Hari kesepuluh."
+  },
+  {
+   "file": "assets/vo/s3-3.wav",
+   "dur": 1.792,
+   "speech": 1.443,
+   "text": "Hari kedua puluh."
+  },
+  {
+   "file": "assets/vo/s3-4.wav",
+   "dur": 6.244,
+   "speech": 5.809,
+   "text": "Yang satu mengulang kebiasaan baik. Yang lain mengejar waktu yang sudah pergi."
+  },
+  {
+   "file": "assets/vo/s3-5.wav",
+   "dur": 3.585,
+   "speech": 3.254,
+   "text": "Kemampuan bisa menyelamatkan satu hari."
+  },
+  {
+   "file": "assets/vo/s3-6.wav",
+   "dur": 5.166,
+   "speech": 3.371,
+   "text": "Kebiasaan menentukan satu bulan."
+  }
+ ],
+ "s4": [
+  {
+   "file": "assets/vo/s4-1.wav",
+   "dur": 3.109,
+   "speech": 2.659,
+   "text": "Di akhir bulan, hasil berbicara."
+  },
+  {
+   "file": "assets/vo/s4-2.wav",
+   "dur": 2.982,
+   "speech": 2.674,
+   "text": "Dan yang menanggungnya bukan hanya pemimpin."
+  },
+  {
+   "file": "assets/vo/s4-3.wav",
+   "dur": 4.281,
+   "speech": 2.489,
+   "text": "Tetapi seluruh tim."
+  }
+ ],
+ "s5": [
+  {
+   "file": "assets/vo/s5-1.wav",
+   "dur": 2.357,
+   "speech": 2.009,
+   "text": "You have the same starting line."
+  },
+  {
+   "file": "assets/vo/s5-2.wav",
+   "dur": 2.799,
+   "speech": 2.349,
+   "text": "But are you building the same future?"
+  },
+  {
+   "file": "assets/vo/s5-3.wav",
+   "dur": 3.874,
+   "speech": 2.082,
+   "text": "Which branch are you building?"
+  }
+ ]
+}

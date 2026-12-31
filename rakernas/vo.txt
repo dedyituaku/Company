@@ -1,0 +1,47 @@
+# Naskah Voice Over - Rakernas Opening (Bahasa Indonesia) - v10 (TEMPLATE)
+# Dibaca oleh generate-audio.mjs. Satu blok [SCENE N] = satu file assets/vo/sceneN.mp3.
+#
+# Sintaks:
+#   {{path}}            angka dari data.json dibaca dalam kata ("3.8" -> "tiga koma delapan"). Contoh {{delq30.after}}
+#   {{path|dN}}         angka dibulatkan N desimal ({{lor.before|d0}}: 14.04 -> "empat belas")
+#   {{path+N}}          angka + N (mis. {{meta.yearAfter+1}} -> tahun berikutnya). "2026*" dibaca 2026.
+#   {{dir:key|a|b}}     kata arah: a bila data[key].after < before, b bila lebih besar. Contoh {{dir:delq30|turun|naik}}
+#   {{txt:path}}        teks dari data.json ("&" dibaca "and"). Contoh {{txt:initiatives2027.0.title}}
+#   <break time="0.8s" />  jeda ElevenLabs; dikirim ke TTS apa adanya (dibuang dari teks tampil/speaker-notes)
+#   [[nama]]            PENANDA SINKRON (tidak diucapkan). Waktu kata setelahnya diambil dari timestamp ElevenLabs
+#                       dan dipakai compositions/sN.html untuk memunculkan kartu/counter tepat saat disebut.
+#
+# Header: lead = jeda (dtk) sebelum VO mulai di dalam scene; min = durasi scene minimum sesuai animasi.
+# Durasi scene = max(min, lead + durasi VO + 1 dtk jeda).
+
+[PRONUNCIATION]
+# Substitusi teks SEBELUM dikirim ke TTS (layar tidak berubah). Urutan: paling spesifik dulu.
+# WO dibaca per huruf bahasa Indonesia "wé-o"; NPL-WO "en-pe-el wé-o"; KPI dibaca bahasa Inggris "Key-Pi-Ai". "Lor" tetap kata (alias lewat ElevenLabs
+# pronunciation dictionary: data.json > elevenlabs.pronunciation). Layar tetap WO/KPI.
+NPL-WO = en-pe-el wé-o
+WO = wé-o
+KPI = Key-Pi-Ai
+
+[SCENE 1 | lead=5.5 | min=8]
+[[y]]{{meta.yearAfter}}. <break time="0.8s" /> [[k]]Three key initiatives.
+
+[SCENE 2 | lead=0.5 | min=7]
+Di awal tahun {{meta.yearAfter}}, kita menetapkan tiga prioritas utama. <break time="0.9s" /> [[c1]]Meningkatkan efektivitas collection. <break time="0.6s" /> [[c2]]Mengoptimalkan cost. <break time="0.6s" /> [[c3]]Dan memperkuat kapabilitas manpower.
+
+[SCENE 3 | lead=0.5 | min=12]
+Pertama. <break time="0.5s" /> Collection Effectiveness. <break time="0.8s" /> [[c1]]Delinquency tiga puluh plus [[m1]]berada di {{delq30.after}} persen, di bawah budget. <break time="0.5s" /> [[c2]]Delinquency sembilan puluh plus, {{dir:delq90|membaik|memburuk}}, dari {{delq90.before}} persen, <break time="0.3s" /> [[m2]]menjadi {{delq90.after}} persen. <break time="0.5s" /> [[c3]]Rata-rata WO Recovery per bulan, {{dir:woRecovery|turun|naik}}, dari {{woRecovery.before}}, <break time="0.3s" /> [[m3]]menjadi {{woRecovery.after}} miliar rupiah, dengan akumulasi {{woRecovery.sub.value}} miliar rupiah sampai {{txt:meta.ytdMonth}}. <break time="0.5s" /> [[c4]]WO In [[m4]]{{woIn.sub.value}} miliar rupiah, di bawah budget. <break time="0.5s" /> [[c5]]Dan Lor, {{dir:lor|membaik|memburuk}}, dari {{lor.before|d0}} persen, <break time="0.3s" /> [[m5]]menjadi {{lor.after}} persen. <break time="0.6s" /> [[f]]Seluruh angka {{meta.yearAfter}} adalah performa sampai {{txt:meta.ytdMonth}}.
+
+[SCENE 4 | lead=0.5 | min=10]
+Kedua. <break time="0.5s" /> Collection Cost Optimization. <break time="0.8s" /> [[p]]Realisasi cost sampai {{txt:meta.ytdMonth}} berada di [[m]]{{costVsPlan.after|d0}} persen dari plan, <break time="0.4s" /> dan [[b]]cost of credit {{dir:cocYtd|turun|naik}}, dari {{cocYtd.before}} persen, <break time="0.3s" /> [[mc]]menjadi {{cocYtd.after}} persen. <break time="0.6s" /> Cost terealisasi sesuai plan, <break time="0.3s" /> secara efektif dan efisien.
+
+[SCENE 5 | lead=0.5 | min=12]
+Ketiga. <break time="0.5s" /> Manpower Capability. <break time="0.8s" /> [[k]]Dari manager dengan KPI di bawah {{scene5.threshold}} pada {{meta.yearBefore}}, <break time="0.4s" /> [[m]]{{scene5.improved}} manager, atau {{scene5.share|d0}} persen, <break time="0.4s" /> [[c]]kini membaik dan keluar dari zona merah. <break time="0.6s" /> Data sampai {{txt:scene5.dataUntil}}.
+
+[SCENE 6 | lead=0.4 | min=6]
+[[y]]{{meta.yearAfter}}, <break time="0.6s" /> telah kita selesaikan. <break time="1.0s" /> [[r]]Siap menghadapi tantangan, <break time="0.4s" /> {{meta.yearAfter+1}}.
+
+[SCENE 7 | lead=0.5 | min=12]
+Dan kini. <break time="0.8s" /> Key Initiatives {{meta.yearAfter+1}}. <break time="0.9s" /> [[c1]]Pertama, {{txt:initiatives2027.0.title}}. <break time="0.4s" /> Meningkatkan cara kita menagih, melalui scored allocation, datamart terpadu, segment turnaround, dan channel mix. <break time="0.7s" /> [[c2]]Kedua, {{txt:initiatives2027.1.title}}. <break time="0.4s" /> Mempercepat pemulihan dan penyelesaian, melalui debt sale, eksekusi NPL-WO, legal action, dan optimalisasi channel penjualan aset. <break time="0.7s" /> [[c3]]Ketiga, {{txt:initiatives2027.2.title}}. <break time="0.4s" /> Memperkuat siapa yang mengeksekusi, dan seberapa efisien.
+
+[SCENE 8 | lead=1.0 | min=6]
+Bersama, <break time="0.5s" /> kita melangkah, <break time="0.6s" /> menuju {{meta.yearAfter+1}}.

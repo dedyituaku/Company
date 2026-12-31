@@ -1,0 +1,135 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; color: #fff; }
+    #s3-fg { position: absolute; inset: 0; }
+    #s3-head { position: absolute; left: 192px; top: 108px; }
+    #s3-head .h1 { margin-top: 8px; }
+    #s3-chips { position: absolute; left: 192px; top: 250px; display: flex; gap: 14px; }
+    #s3-chips .chip { height: 60px; font-size: 26px; padding: 0 22px 0 10px; gap: 12px; }
+    #s3-chips .chip .ic { width: 40px; height: 40px; }
+    #s3-chips .chip .ic svg { width: 24px; height: 24px; }
+    #s3-cards { position: absolute; left: 192px; top: 324px; width: 1536px; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 24px; }
+    .s3-card { width: 496px; height: 314px; border-radius: 26px; padding: 18px 26px 14px; background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025)), rgba(5,12,28,0.5); border: 1.5px solid rgba(255,255,255,0.14); position: relative; }
+    .s3-row { display: flex; align-items: flex-end; gap: 12px; margin-top: 4px; }
+    .s3-card .plabel { letter-spacing: 0.06em; line-height: 30px; height: 60px; white-space: pre-line; }
+    .s3-yr { font-weight: 700; font-size: 28px; line-height: 30px; color: var(--mute); }
+    .s3-ya { color: var(--gold); }
+    .s3-prev { font-weight: 700; font-size: 36px; line-height: 92px; color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .s3-arrow { font-size: 38px; line-height: 92px; color: var(--gold); font-weight: 800; }
+    .s3-nw { white-space: nowrap; display: flex; align-items: baseline; height: 92px; }
+    .s3-card .bignum { font-size: 82px; line-height: 92px; }
+    .s3-sub { height: 28px; margin-top: 2px; font-weight: 600; font-size: 24px; line-height: 28px; color: rgba(255,255,255,0.72); white-space: nowrap; }
+    .s3-card .unit { font-size: 36px; margin: 0 4px; }
+    .s3-d { margin-top: 6px; }
+    .s3-tag { font-size: 28px; letter-spacing: 0.01em; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div id="s3-fg">
+      <div id="s3-head"><div class="eyebrow">Key Initiative 1</div><div class="h1">Improve Collection Effectiveness</div></div>
+      <div id="s3-chips">
+        <div class="chip s3-chip"><span class="ic"><svg><use href="#i-seg"/></svg></span>Data Segmentation</div>
+        <div class="chip s3-chip"><span class="ic"><svg><use href="#i-proc"/></svg></span>Handling Process</div>
+        <div class="chip s3-chip"><span class="ic"><svg><use href="#i-chan"/></svg></span>Recovery Channel</div>
+        <div class="chip s3-chip"><span class="ic"><svg><use href="#i-sys"/></svg></span>Collection System</div>
+      </div>
+      <div id="s3-cards">
+      <div id="s3-c1" class="s3-card" data-k="delq30">
+        <div class="plabel s3-lab"></div>
+        <div class="s3-row">
+          <div class="s3-col"><div class="s3-yr s3-yb"></div><div class="s3-prev"></div></div>
+          <span class="s3-arrow">→</span>
+          <div class="s3-col"><div class="s3-yr s3-ya"></div><div class="s3-nw"><span class="unit s3-u1"></span><span class="bignum s3-n"></span><span class="unit s3-u2"></span></div></div>
+        </div>
+        <div class="s3-d"><span class="tag s3-tag"></span></div>
+      </div>
+      <div id="s3-c2" class="s3-card" data-k="delq90">
+        <div class="plabel s3-lab"></div>
+        <div class="s3-row">
+          <div class="s3-col"><div class="s3-yr s3-yb"></div><div class="s3-prev"></div></div>
+          <span class="s3-arrow">→</span>
+          <div class="s3-col"><div class="s3-yr s3-ya"></div><div class="s3-nw"><span class="unit s3-u1"></span><span class="bignum s3-n"></span><span class="unit s3-u2"></span></div></div>
+        </div>
+        <div class="s3-d"><span class="tag s3-tag"></span></div>
+      </div>
+      <div id="s3-c3" class="s3-card" data-k="woIn">
+        <div class="plabel s3-lab"></div>
+        <div class="s3-row">
+          <div class="s3-col"><div class="s3-yr s3-yb"></div><div class="s3-prev"></div></div>
+          <span class="s3-arrow">→</span>
+          <div class="s3-col"><div class="s3-yr s3-ya"></div><div class="s3-nw"><span class="unit s3-u1"></span><span class="bignum s3-n"></span><span class="unit s3-u2"></span></div></div>
+        </div>
+        <div class="s3-d"><span class="tag s3-tag"></span></div>
+      </div>
+      <div id="s3-c4" class="s3-card" data-k="woRecovery">
+        <div class="plabel s3-lab"></div>
+        <div class="s3-row">
+          <div class="s3-col"><div class="s3-yr s3-yb"></div><div class="s3-prev"></div></div>
+          <span class="s3-arrow">→</span>
+          <div class="s3-col"><div class="s3-yr s3-ya"></div><div class="s3-nw"><span class="unit s3-u1"></span><span class="bignum s3-n"></span><span class="unit s3-u2"></span></div></div>
+        </div>
+        <div class="s3-d"><span class="tag s3-tag"></span></div>
+      </div>
+      <div id="s3-c5" class="s3-card" data-k="lor">
+        <div class="plabel s3-lab"></div>
+        <div class="s3-row">
+          <div class="s3-col"><div class="s3-yr s3-yb"></div><div class="s3-prev"></div></div>
+          <span class="s3-arrow">→</span>
+          <div class="s3-col"><div class="s3-yr s3-ya"></div><div class="s3-nw"><span class="unit s3-u1"></span><span class="bignum s3-n"></span><span class="unit s3-u2"></span></div></div>
+        </div>
+        <div class="s3-d"><span class="tag s3-tag"></span></div>
+      </div>
+      </div>
+      <div id="s3-dummy" class="dummy" style="display:none"></div>
+    </div>
+  </div>
+  <script>
+    const D = window.RAKERNAS_DATA, M = D.meta;
+    const dec = (...v) => Math.max(...v.map((x) => (String(x).split(".")[1] || "").length));
+    const fmt = (v, d) => v.toFixed(d).replace(".", ",");
+    const q = (s, r) => (r || document).querySelector(s);
+    if (M.showDummyMarkers && (M.dummyScenes || []).includes("s3")) { const d = q("#s3-dummy"); d.style.display = "block"; d.textContent = M.dummyBadgeText; }
+
+    const C = (window.RAKERNAS_DATA.audio.cues.s3), DUR = window.RAKERNAS_DATA.audio.dur.s3;  // C = detik cue VO di dalam scene (data.json > audio)
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-head", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out" }, 0.3);
+    document.querySelectorAll(".s3-chip").forEach((c, i) =>
+      tl.fromTo(c, { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 1.0 + i * 0.35));
+    tl.fromTo("#s3-fg", { x: 12 }, { x: -12, duration: DUR, ease: "none" }, 0);
+
+        // urutan kartu mengikuti urutan disebut di VO (data.json > scene3.order)
+    { const wrap = q("#s3-cards"); (D.scene3 && D.scene3.order || []).forEach((k) => { const el = wrap.querySelector('[data-k="' + k + '"]'); if (el) wrap.appendChild(el); }); }
+    // chip per KPI dari data.json: budget (amber netral) | vsBudget | delta | pct. Hijau hanya bila benar-benar membaik.
+    const chipFor = (e, d, u1, u2) => {
+      const delta = e.after - e.before, improved = (e.better === "down") === (delta < 0), arrow = delta < 0 ? "▼ " : "▲ ";
+      const bd = e.budget !== undefined ? dec(e.budget) : 0;
+      switch (e.chip.mode) {
+        case "budget": return { text: "Budget " + fmt(e.budget, bd) + e.unit, tone: "neutral" };
+        case "vsBudget": { const below = e.after < e.budget; return { text: (below ? "Di bawah budget " : "Di atas budget ") + fmt(e.budget, bd) + e.unit, tone: below === (e.better === "down") ? "up" : "bad" }; }
+        case "pct": return { text: (e.chip.value >= 0 ? "▲ +" : "▼ -") + fmt(Math.abs(e.chip.value), 1) + "%", tone: improved ? "up" : "bad" };
+        default: return { text: arrow + (e.unit === "%" ? fmt(Math.abs(delta), d) + " pp" : (u1 ? u1 + " " : "") + fmt(Math.abs(delta), d) + (u2 ? " " + u2 : "")), tone: improved ? "up" : "bad" };
+      }
+    };
+    document.querySelectorAll(".s3-card").forEach((card, i) => {
+      const e = D[card.dataset.k], d = dec(e.before, e.after), t0 = C["c" + (i + 1)], tm = C["m" + (i + 1)];   // kartu muncul saat nama disebut; counter jalan saat "menjadi"
+      const [u1, u2] = e.unit.includes(" ") ? e.unit.split(" ") : ["", e.unit];
+      q(".s3-lab", card).textContent = e.label.replace(" (", "\n(");   // keterangan dalam kurung turun ke baris kedua
+      // sub-label kecil di bawah angka utama (data.json > sub.tpl/value); kartu tanpa sub tetap menyisakan baris kosong agar sejajar
+      const sub = document.createElement("div"); sub.className = "s3-sub";
+      if (e.sub) sub.textContent = e.sub.tpl.replace("{v}", fmt(e.sub.value, dec(e.sub.value)));
+      card.insertBefore(sub, q(".s3-d", card));
+      q(".s3-yb", card).textContent = M.yearBefore;
+      q(".s3-ya", card).textContent = M.yearAfter;
+      q(".s3-u1", card).textContent = u1; q(".s3-u2", card).textContent = u2;
+      q(".s3-prev", card).textContent = fmt(e.before, d);
+      const n = q(".s3-n", card); n.textContent = fmt(e.before, d);
+      const tag = q(".s3-tag", card), ch = chipFor(e, d, u1, u2);
+      tag.textContent = ch.text;
+      tag.classList.add(ch.tone);
+      const cnt = { v: e.before };
+      tl.fromTo(card, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, t0);
+      tl.to(cnt, { v: e.after, duration: 1.5, ease: "power2.inOut", onUpdate() { n.textContent = fmt(cnt.v, d); } }, tm);
+      tl.fromTo(tag, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, tm + 1.5);
+    });
+    window.__timelines["s3"] = tl;
+  </script>
+</template>
